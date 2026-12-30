@@ -1,0 +1,28 @@
+version: 2
+
+models:
+  - name: stg_pokeapi__pokemon
+    description: "Modelo staging de PokeAPI. Renombra columnas, tipa escalares y descarta campos multimedia sin uso analítico."
+    columns:
+      - name: pokemon_id
+        description: "Identificador único del Pokémon."
+        data_tests:
+          - unique
+          - not_null
+      - name: pokemon_name
+        description: "Nombre normalizado del Pokémon en minúsculas."
+        data_tests:
+          - not_null
+
+  - name: stg_file__iris
+    description: "Modelo staging del dataset Iris. Castea mediciones de DECIMAL(38,9) a DECIMAL(5,2) y normaliza especies."
+    columns:
+      - name: iris_record_id
+        description: "Identificador único de registro proveniente de _airbyte_raw_id."
+        data_tests:
+          - unique
+          - not_null
+      - name: species
+        description: "Especie de flor Iris (setosa, versicolor, virginica)."
+        data_tests:
+          - not_null

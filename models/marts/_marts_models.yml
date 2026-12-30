@@ -1,0 +1,26 @@
+version: 2
+
+models:
+  - name: obt_pokemon_complete
+    description: "Tabla analítica final (OBT) de Pokémon lista para consumo en BI, con estadísticas desanidadas y métricas derivadas."
+    columns:
+      - name: pokemon_id
+        data_tests:
+          - unique
+          - not_null
+      - name: power_tier
+        data_tests:
+          - accepted_values:
+              values: ['Starter', 'Strong', 'Elite']
+
+  - name: obt_iris_enriched
+    description: "Tabla analítica final (OBT) del dataset Iris con áreas, proporciones y categorías de tamaño precalculadas."
+    columns:
+      - name: iris_record_id
+        data_tests:
+          - unique
+          - not_null
+      - name: species
+        data_tests:
+          - accepted_values:
+              values: ['setosa', 'versicolor', 'virginica']

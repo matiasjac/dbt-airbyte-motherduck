@@ -1,0 +1,15 @@
+version: 2
+
+models:
+  - name: int_pokemon_enriched
+    description: "Capa intermedia que desanida los arrays JSON (types, abilities y stats) de PokeAPI y convierte unidades físicas a metros y kilogramos."
+    columns:
+      - name: pokemon_id
+        description: "Identificador único del Pokémon."
+        data_tests:
+          - unique
+          - not_null
+      - name: total_base_stats
+        description: "Suma de las 6 estadísticas base del Pokémon."
+        data_tests:
+          - not_null

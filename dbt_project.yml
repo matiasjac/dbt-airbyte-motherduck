@@ -1,0 +1,25 @@
+name: 'dbt_airbyte_motherduck'
+version: '1.0.0'
+config-version: 2
+
+profile: 'dbt_airbyte_motherduck'
+
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+models:
+  dbt_airbyte_motherduck:
+    staging:
+      +materialized: view
+    intermediate:
+      +materialized: view
+    marts:
+      +materialized: table

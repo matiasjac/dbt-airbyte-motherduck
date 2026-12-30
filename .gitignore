@@ -1,0 +1,17 @@
+# Entorno virtual de Python
+dbt-env/
+.venv/
+venv/
+
+# Artefactos generados por dbt
+target/
+dbt_packages/
+logs/
+
+# Credenciales locales
+profiles.yml
+.env
+
+# Archivos del sistema
+.DS_Store
+__pycache__/

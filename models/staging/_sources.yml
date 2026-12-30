@@ -1,0 +1,12 @@
+version: 2
+
+sources:
+  - name: airbyte_raw
+    description: "Tablas crudas cargadas por Airbyte hacia MotherDuck (base airbyte_curso, schema main)."
+    database: airbyte_curso
+    schema: main
+    tables:
+      - name: pokemon
+        description: "Datos crudos extraídos desde PokeAPI (incluye campos escalares y arrays JSON de types, abilities y stats)."
+      - name: iris
+        description: "Datos crudos extraídos desde archivo CSV público del dataset Iris vía conector File de Airbyte."

@@ -1,0 +1,12 @@
+# Copiar este archivo a: C:\Users\<TU_USUARIO>\.dbt\profiles.yml
+# (o ~/.dbt/profiles.yml en Linux/macOS)
+# NUNCA subir tu token real de MotherDuck a Git.
+
+dbt_airbyte_motherduck:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: "md:airbyte_curso"
+      schema: analytics
+      threads: 4
