@@ -2,14 +2,48 @@ version: 2
 
 models:
   - name: int_pokemon_enriched
-    description: "Capa intermedia que desanida los arrays JSON (types, abilities y stats) de PokeAPI y convierte unidades físicas a metros y kilogramos."
+    description: "Capa intermedia que desanida los arrays JSON (types, abilities y stats) de PokeAPI mediante funciones JSON de DuckDB y convierte unidades físicas a metros y kilogramos."
     columns:
       - name: pokemon_id
-        description: "Identificador único del Pokémon."
+        description: "Identificador único del Pokémon (PK y FK hacia stg_pokeapi__pokemon)."
         data_tests:
           - unique
           - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_pokeapi__pokemon')
+                field: pokemon_id
+      - name: pokemon_name
+        description: "Nombre normalizado del Pokémon."
+        data_tests:
+          - not_null
+      - name: height_m
+        description: "Altura convertida a metros (height_dm / 10)."
+      - name: weight_kg
+        description: "Peso convertido a kilogramos (weight_hg / 10)."
+      - name: primary_type
+        description: "Tipo elemental primario extraído del índice 0 de types_json."
+        data_tests:
+          - not_null
+      - name: secondary_type
+        description: "Tipo elemental secundario (nulo si el Pokémon es monotipo)."
+      - name: primary_ability
+        description: "Habilidad principal extraída del índice 0 de abilities_json."
+      - name: secondary_or_hidden_ability
+        description: "Segunda habilidad o habilidad oculta del Pokémon."
+      - name: hp
+        description: "Puntos de salud base."
+      - name: attack
+        description: "Estadística base de ataque físico."
+      - name: defense
+        description: "Estadística base de defensa física."
+      - name: special_attack
+        description: "Estadística base de ataque especial."
+      - name: special_defense
+        description: "Estadística base de defensa especial."
+      - name: speed
+        description: "Estadística base de velocidad."
       - name: total_base_stats
-        description: "Suma de las 6 estadísticas base del Pokémon."
+        description: "Suma acumulada de las 6 estadísticas base de combate."
         data_tests:
           - not_null

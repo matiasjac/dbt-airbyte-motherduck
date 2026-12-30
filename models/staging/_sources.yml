@@ -8,5 +8,42 @@ sources:
     tables:
       - name: pokemon
         description: "Datos crudos extraídos desde PokeAPI (incluye campos escalares y arrays JSON de types, abilities y stats)."
+        columns:
+          - name: id
+            description: "Identificador numérico único del Pokémon en PokeAPI."
+          - name: name
+            description: "Nombre del Pokémon en minúsculas."
+          - name: height
+            description: "Altura del Pokémon expresada en decímetros."
+          - name: weight
+            description: "Peso del Pokémon expresado en hectogramos."
+          - name: base_experience
+            description: "Experiencia base otorgada por el Pokémon."
+          - name: types
+            description: "Array JSON con los tipos elementales asignados al Pokémon."
+          - name: abilities
+            description: "Array JSON con las habilidades normales y ocultas del Pokémon."
+          - name: stats
+            description: "Array JSON con las 6 estadísticas base de combate."
+          - name: _airbyte_raw_id
+            description: "Identificador técnico de registro generado por Airbyte."
+          - name: _airbyte_extracted_at
+            description: "Marca de tiempo UTC de extracción en Airbyte."
+
       - name: iris
         description: "Datos crudos extraídos desde archivo CSV público del dataset Iris vía conector File de Airbyte."
+        columns:
+          - name: species
+            description: "Especie botánica de la flor Iris (setosa, versicolor o virginica)."
+          - name: sepal_length
+            description: "Longitud del sépalo en centímetros (DECIMAL(38,9) crudo)."
+          - name: sepal_width
+            description: "Ancho del sépalo en centímetros (DECIMAL(38,9) crudo)."
+          - name: petal_length
+            description: "Longitud del pétalo en centímetros (DECIMAL(38,9) crudo)."
+          - name: petal_width
+            description: "Ancho del pétalo en centímetros (DECIMAL(38,9) crudo)."
+          - name: _airbyte_raw_id
+            description: "Identificador técnico único de fila generado por Airbyte."
+          - name: _airbyte_extracted_at
+            description: "Marca de tiempo UTC de extracción en Airbyte."

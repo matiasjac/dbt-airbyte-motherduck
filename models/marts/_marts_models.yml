@@ -2,25 +2,101 @@ version: 2
 
 models:
   - name: obt_pokemon_complete
-    description: "Tabla analítica final (OBT) de Pokémon lista para consumo en BI, con estadísticas desanidadas y métricas derivadas."
+    description: "Tabla analítica final (One Big Table) de Pokémon lista para consumo en BI, con atributos aplanados y métricas derivadas como bmi_index y power_tier."
+    data_tests:
+      - dbt_expectations.expect_table_row_count_to_be_between:
+          arguments:
+            min_value: 1
+            max_value: 2000
     columns:
       - name: pokemon_id
+        description: "Identificador único del Pokémon (PK y FK hacia int_pokemon_enriched)."
         data_tests:
           - unique
           - not_null
-      - name: power_tier
+          - relationships:
+              arguments:
+                to: ref('int_pokemon_enriched')
+                field: pokemon_id
+      - name: pokemon_name
+        description: "Nombre normalizado del Pokémon."
         data_tests:
+          - not_null
+      - name: height_m
+        description: "Altura del Pokémon en metros."
+      - name: weight_kg
+        description: "Peso del Pokémon en kilogramos."
+      - name: bmi_index
+        description: "Índice de masa corporal estimado (weight_kg / height_m^2)."
+      - name: primary_type
+        description: "Tipo elemental primario."
+      - name: total_base_stats
+        description: "Suma total de las 6 estadísticas base."
+        data_tests:
+          - not_null
+          - dbt_expectations.expect_column_values_to_be_between:
+              arguments:
+                min_value: 100
+                max_value: 800
+      - name: power_tier
+        description: "Clasificación de poder según total_base_stats (Starter, Strong o Elite)."
+        data_tests:
+          - not_null
           - accepted_values:
-              values: ['Starter', 'Strong', 'Elite']
+              arguments:
+                values: ['Starter', 'Strong', 'Elite']
 
   - name: obt_iris_enriched
-    description: "Tabla analítica final (OBT) del dataset Iris con áreas, proporciones y categorías de tamaño precalculadas."
+    description: "Tabla analítica final (One Big Table) del dataset Iris con áreas de sépalo y pétalo, relación largo/ancho y categoría de tamaño precalculadas."
+    data_tests:
+      - dbt_expectations.expect_table_row_count_to_be_between:
+          arguments:
+            min_value: 100
+            max_value: 500
+      - dbt_expectations.expect_column_pair_values_A_to_be_greater_than_B:
+          arguments:
+            column_A: sepal_length_cm
+            column_B: petal_width_cm
     columns:
       - name: iris_record_id
+        description: "Identificador único del espécimen (PK y FK hacia stg_file__iris)."
         data_tests:
           - unique
           - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_file__iris')
+                field: iris_record_id
       - name: species
+        description: "Especie botánica de la flor Iris."
         data_tests:
+          - not_null
           - accepted_values:
-              values: ['setosa', 'versicolor', 'virginica']
+              arguments:
+                values: ['setosa', 'versicolor', 'virginica']
+      - name: sepal_length_cm
+        description: "Longitud del sépalo en centímetros."
+        data_tests:
+          - dbt_expectations.expect_column_values_to_be_between:
+              arguments:
+                min_value: 4.0
+                max_value: 8.5
+      - name: sepal_width_cm
+        description: "Ancho del sépalo en centímetros."
+      - name: petal_length_cm
+        description: "Longitud del pétalo en centímetros."
+      - name: petal_width_cm
+        description: "Ancho del pétalo en centímetros."
+      - name: sepal_area_cm2
+        description: "Área aproximada del sépalo en cm² (sepal_length_cm * sepal_width_cm)."
+      - name: petal_area_cm2
+        description: "Área aproximada del pétalo en cm² (petal_length_cm * petal_width_cm)."
+      - name: petal_ratio
+        description: "Relación largo/ancho del pétalo (petal_length_cm / petal_width_cm)."
+      - name: size_category
+        description: "Categoría de tamaño según el área del pétalo (Small, Medium o Large)."
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['Small', 'Medium', 'Large']

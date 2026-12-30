@@ -2,27 +2,72 @@ version: 2
 
 models:
   - name: stg_pokeapi__pokemon
-    description: "Modelo staging de PokeAPI. Renombra columnas, tipa escalares y descarta campos multimedia sin uso analítico."
+    description: "Modelo staging de PokeAPI. Renombra columnas a snake_case, tipa campos escalares y descarta columnas multimedia sin uso analítico."
     columns:
       - name: pokemon_id
-        description: "Identificador único del Pokémon."
+        description: "Identificador único del Pokémon (PK)."
         data_tests:
           - unique
           - not_null
       - name: pokemon_name
-        description: "Nombre normalizado del Pokémon en minúsculas."
+        description: "Nombre normalizado del Pokémon en minúsculas sin espacios laterales."
         data_tests:
           - not_null
+      - name: pokemon_order
+        description: "Orden de aparición del Pokémon en la Pokédex."
+      - name: is_default
+        description: "Indica si corresponde a la forma por defecto del Pokémon."
+      - name: height_dm
+        description: "Altura original en decímetros."
+        data_tests:
+          - not_null
+      - name: weight_hg
+        description: "Peso original en hectogramos."
+        data_tests:
+          - not_null
+      - name: base_experience
+        description: "Experiencia base del Pokémon."
+        data_tests:
+          - not_null
+      - name: types_json
+        description: "Array JSON crudo de tipos."
+      - name: abilities_json
+        description: "Array JSON crudo de habilidades."
+      - name: stats_json
+        description: "Array JSON crudo de estadísticas base."
+      - name: extracted_at
+        description: "Timestamp de extracción desde Airbyte."
 
   - name: stg_file__iris
-    description: "Modelo staging del dataset Iris. Castea mediciones de DECIMAL(38,9) a DECIMAL(5,2) y normaliza especies."
+    description: "Modelo staging del dataset Iris. Castea mediciones de DECIMAL(38,9) a DECIMAL(5,2) y normaliza nombres de especies."
     columns:
       - name: iris_record_id
-        description: "Identificador único de registro proveniente de _airbyte_raw_id."
+        description: "Identificador único de registro proveniente de _airbyte_raw_id (PK)."
         data_tests:
           - unique
           - not_null
       - name: species
-        description: "Especie de flor Iris (setosa, versicolor, virginica)."
+        description: "Especie normalizada de flor Iris (setosa, versicolor, virginica)."
         data_tests:
           - not_null
+          - accepted_values:
+              arguments:
+                values: ['setosa', 'versicolor', 'virginica']
+      - name: sepal_length_cm
+        description: "Longitud del sépalo en centímetros."
+        data_tests:
+          - not_null
+      - name: sepal_width_cm
+        description: "Ancho del sépalo en centímetros."
+        data_tests:
+          - not_null
+      - name: petal_length_cm
+        description: "Longitud del pétalo en centímetros."
+        data_tests:
+          - not_null
+      - name: petal_width_cm
+        description: "Ancho del pétalo en centímetros."
+        data_tests:
+          - not_null
+      - name: extracted_date
+        description: "Fecha de extracción del archivo CSV."
